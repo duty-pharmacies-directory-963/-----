@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دليل الصيدليات المناوبة في وادي الشاطر - رأس الشغري - الرادار</title>
+    <title>دليل الصيدليات المناوبة - لوحة تحكم لإدارة الجدول والتحليلات</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -123,13 +123,8 @@
                 </div>
             </div>
             
-                <!-- Download App Button -->
-                <a href="https://t.me/abdulhamid_dib_photograph/14" target="_blank" rel="noopener noreferrer" id="download-app-btn" class="bg-amber-500 hover:bg-amber-600 text-slate-900 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shadow-lg hover:shadow-xl transition-all flex items-center gap-2 border border-amber-400 focus:ring-2 focus:ring-amber-300">
-                    <i class="fa-solid fa-circle-down text-base text-slate-900"></i>
-                    <span class="hidden md:inline">تنزيل التطبيق</span>
-                    <span class="md:hidden">التطبيق</span>
-                </a>
-
+            <!-- Quick Tools & Metrics -->
+            <div class="flex flex-wrap items-center gap-2.5">
                 <button id="copy-link-btn" class="bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black shadow-lg hover:shadow-xl backdrop-blur-md transition-all flex items-center gap-2 border border-white/20 focus:ring-2 focus:ring-white/50">
                     <i class="fa-solid fa-copy text-base text-emerald-200"></i>
                     <span class="hidden md:inline">نسخ رابط الموقع</span>
@@ -161,7 +156,7 @@
     </header>
 
     <main class="max-w-7xl mx-auto px-4 py-6 w-full flex-grow">
-    
+
         <!-- Filter & Date Selection Bar -->
         <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-700 mb-6 flex flex-col lg:flex-row gap-5 justify-between items-stretch lg:items-center">
             
@@ -1085,9 +1080,13 @@
                             </div>
                         </div>
 
-                        <h2 class="text-xl font-black text-emerald-950 dark:text-emerald-100 mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-2">
+                        <h2 class="text-xl font-black text-emerald-950 dark:text-emerald-100 mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex flex-wrap items-center gap-2">
                             <i class="fa-solid fa-prescription-bottle-medical text-emerald-600 dark:text-emerald-400 text-lg"></i>
-                            ${pharmacy.name}
+                            <span>${pharmacy.name}</span>
+                            <span class="text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-100/80 dark:bg-sky-950/70 px-2.5 py-0.5 rounded-full border border-sky-200 dark:border-sky-800/70 inline-flex items-center gap-1">
+                                <i class="fa-brands fa-facebook text-sky-500"></i>
+                                عدسة وادي الشاطر (عبدالحميد ديب)
+                            </span>
                         </h2>
 
                         <p class="text-xs sm:text-sm text-emerald-900 dark:text-emerald-200 mb-4 flex items-center gap-2.5 leading-snug bg-white/70 dark:bg-emerald-900/30 p-3.5 rounded-2xl border border-emerald-100 dark:border-emerald-800/60">
@@ -1150,7 +1149,6 @@
                     const address = btn.getAttribute('data-share-address');
                     const time = btn.getAttribute('data-share-time');
                     const text = `💊 *${name}* (${region})\n📍 *العنوان:* ${address}\n⏰ *توقيت المناوبة:* ${time}\n🗓️ *التاريخ:* ${selectedDate}\n\nتابع جدول الصيدليات المناوبة عبر الرابط التالي:\nhttps://duty-pharmacies-directory-963.github.io/-----/`;
-                    
                     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
                     window.open(url, '_blank');
                 };
@@ -1202,6 +1200,9 @@
                                                 <option value="" ${!p.shiftPeriod ? 'selected' : ''}>-- الفترة (حسب اليوم) --</option>
                                                 <option value="من الساعة 8:00 صباحاً لغاية الساعة 4:00 عصراً" ${p.shiftPeriod === 'من الساعة 8:00 صباحاً لغاية الساعة 4:00 عصراً' ? 'selected' : ''}>صباحية (8 ص - 4 ع)</option>
                                                 <option value="من الساعة 4:00 مساءً لغاية الساعة 12:00 ليلاً" ${p.shiftPeriod === 'من الساعة 4:00 مساءً لغاية الساعة 12:00 ليلاً' ? 'selected' : ''}>مسائية (4 ع - 12 ل)</option>
+                                                <option value="من الساعة 8:00 مساءً لغاية الساعة 11:00 ليلاً" ${p.shiftPeriod === 'من الساعة 8:00 مساءً لغاية الساعة 11:00 ليلاً' ? 'selected' : ''}>مسائية (8 م - 11 ل)</option>
+                                                <option value="من الساعة 8:00 صباحاً لغاية الساعة 3:30 عصراً" ${p.shiftPeriod === 'من الساعة 8:00 صباحاً لغاية الساعة 3:30 عصراً' ? 'selected' : ''}>صباحية (8 ص - 3:30 ع)</option>
+                                                <option value="من الساعة 3:30 عصراً لغاية الساعة 11:00 ليلاً" ${p.shiftPeriod === 'من الساعة 3:30 عصراً لغاية الساعة 11:00 ليلاً' ? 'selected' : ''}>مسائية (3:30 ع - 11 ل)</option>
                                             </select>
 
                                             <button data-remove-pharm="${p.name}" data-date="${day.date}" class="remove-pharm-from-date-btn text-slate-400 hover:text-rose-500 p-1">
@@ -1227,6 +1228,9 @@
                                         <option value="">فترة اليوم</option>
                                         <option value="من الساعة 8:00 صباحاً لغاية الساعة 4:00 عصراً">صباحية (8 ص - 4 ع)</option>
                                         <option value="من الساعة 4:00 مساءً لغاية الساعة 12:00 ليلاً">مسائية (4 ع - 12 ل)</option>
+                                        <option value="من الساعة 8:00 مساءً لغاية الساعة 11:00 ليلاً">مسائية (8 م - 11 ل)</option>
+                                        <option value="من الساعة 8:00 صباحاً لغاية الساعة 3:30 عصراً">صباحية (8 ص - 3:30 ع)</option>
+                                        <option value="من الساعة 3:30 عصراً لغاية الساعة 11:00 ليلاً">مسائية (3:30 ع - 11 ل)</option>
                                     </select>
                                     <select id="add-pharmacy-select-${day.date}" class="w-full sm:w-48 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                         <option value="">-- اختر صيدلية --</option>
@@ -1573,7 +1577,7 @@
             const copyLinkBtn = document.getElementById('copy-link-btn');
             if (copyLinkBtn) {
                 copyLinkBtn.onclick = () => {
-                    const targetUrl = "https://duty-pharmacies-directory-963.github.io/-----/";
+                    const targetUrl = window.location.href;
                     navigator.clipboard.writeText(targetUrl).then(() => {
                         showToast("تم نسخ رابط الموقع بنجاح!");
                     }).catch(() => {
@@ -1586,8 +1590,7 @@
             if (shareWhatsappSiteBtn) {
                 shareWhatsappSiteBtn.onclick = () => {
                     incrementAnalytic('whatsappShares');
-                    const text =`💊 *دليل الصيدليات المناوبة* (رأس الشغري - الرادار - وادي الشاطر) 
-يمكنك متابعة جدول المناوبة اليومي والتفاصيل من هنا:\nhttps://duty-pharmacies-directory-963.github.io/-----/`;;
+                    const text = `💊 *دليل الصيدليات المناوبة* (رأس الشغري - الرادار - وادي الشاطر)\nيمكنك متابعة جدول المناوبة اليومي والتفاصيل من هنا:\n${window.location.href}`;
                     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, '_blank');
                 };
             }
